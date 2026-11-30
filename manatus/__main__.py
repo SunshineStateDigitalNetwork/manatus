@@ -147,6 +147,30 @@ if __name__ == '__main__':
 
     # Application status
     if args.subcommand == 'status':
+
+        harvest_parser = configparser.ConfigParser()
+        harvest_parser.read(os.path.join(CONFIG_PATH, 'manatus_harvests.cfg'))
+
+        scenario_parser = configparser.ConfigParser()
+        scenario_parser.read(os.path.join(CONFIG_PATH, 'manatus_scenarios.cfg'))
+
+        if args.harvests:
+            for section in harvest_parser.sections():
+                print(section)
+            sys.exit(0)
+
+        if args.scenarios:
+            for section in scenario_parser.sections():
+                print(section)
+            sys.exit(0)
+
+        if args.configured:
+            scenario_keys = set(scenario_parser.sections())
+            for section in harvest_parser.sections():
+                if section in scenario_keys:
+                    print(section)
+            sys.exit(0)
+
         if not args.preview:
             print(f"Running manatus {manatus.__version__}")
             print("These config files are loaded:")

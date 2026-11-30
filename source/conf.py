@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.abspath('../'))
 # -- Project information -----------------------------------------------------
 
 project = 'manatus'
-copyright = '2024, Matthew Miguez'
+copyright = '2026, Matthew Miguez'
 author = 'Matthew Miguez'
 
 # The full version, including alpha/beta/rc tags

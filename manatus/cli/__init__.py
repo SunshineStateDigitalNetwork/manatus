@@ -63,6 +63,14 @@ def argument_parser():
     status_parser = subcommand_parsers.add_parser('status', help='show status')
     status_parser.add_argument('--preview', choices=['json', 'jsonl'], help='preview output filename')
 
+    status_group = status_parser.add_mutually_exclusive_group()
+    status_group.add_argument('--configured', action='store_true',
+                              help='Lists partner keys in both harvest and scenario configs')
+    status_group.add_argument('--harvests', action='store_true',
+                              help='List partner keys from manatus_harvests.cfg')
+    status_group.add_argument('--scenarios', action='store_true',
+                              help='List partner keys from manatus_scenarios.cfg')
+
     # generic config parser
     # adds options to harvest & transform subcommands
     config_parser = argparse.ArgumentParser(add_help=False)
